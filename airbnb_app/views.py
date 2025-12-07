@@ -65,6 +65,7 @@ class UserProfileDetailAPIView(generics.RetrieveAPIView):
 
     def get_queryset(self):
         return UserProfile.objects.filter(id=self.request.user.id)
+
 class PropertyListAPIView(generics.ListAPIView):
     queryset = Property.objects.all()
     serializer_class = PropertyListSerializer

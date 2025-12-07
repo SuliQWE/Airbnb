@@ -1,4 +1,14 @@
-FROM ubuntu:latest
-LABEL authors="bedro"
+FROM python:3.12
 
-ENTRYPOINT ["top", "-b"]
+ENV PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+COPY req.txt /app/
+RUN pip install setuptools
+RUN pip install --upgrade pip && \
+    pip install -r req.txt
+
+COPY nginx/nginx.conf /etc/nginx/conf.d/
+
+COPY . /app/

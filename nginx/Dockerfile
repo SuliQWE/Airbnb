@@ -1,4 +1,3 @@
-FROM ubuntu:latest
-LABEL authors="bedro"
+FROM nginx:latest
 
-ENTRYPOINT ["top", "-b"]
+COPY nginx.conf /etc/nginx/conf.d/default.conf
